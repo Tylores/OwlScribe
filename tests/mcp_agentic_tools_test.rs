@@ -18,6 +18,7 @@ fn test_agentic_3_phase_parsing_workflow() {
     let sections_res = get_pdf_sections::execute(GetPdfSectionsArgs {
         pdf_path: pdf_path.to_string_lossy().to_string(),
         spec_type: Some(SpecType::W3c),
+        ..Default::default()
     });
     assert!(sections_res.is_error.is_none(), "get_pdf_sections failed: {:?}", sections_res.content);
 
@@ -30,14 +31,9 @@ fn test_agentic_3_phase_parsing_workflow() {
     let read_res = read_pdf_section::execute(ReadPdfSectionArgs {
         pdf_path: pdf_path.to_string_lossy().to_string(),
         section_id: Some(first_sec_id.to_string()),
-        section_title: None,
-        page_start: None,
-        page_end: None,
         spec_type: Some(SpecType::W3c),
         min_confidence: Some(0.3),
-        base_ontology_path: None,
-        base_ontology_seed: None,
-        saref_patterns: None,
+        ..Default::default()
     });
     assert!(read_res.is_error.is_none(), "read_pdf_section failed: {:?}", read_res.content);
 
@@ -59,13 +55,8 @@ fn test_agentic_3_phase_parsing_workflow() {
                 comment: Some("Subclass of AgenticDevice".to_string()),
             },
         ]),
-        object_properties: None,
-        data_properties: None,
-        individuals: None,
-        class_mappings: None,
-        property_mappings: None,
-        saref_patterns: None,
         clear_staging: Some(true),
+        ..Default::default()
     });
     assert!(propose_res.is_error.is_none(), "propose_ontology_terms failed: {:?}", propose_res.content);
 
@@ -96,4 +87,9 @@ fn test_agentic_3_phase_parsing_workflow() {
     assert_eq!(gen_json.class_count, 2);
     assert!(gen_json.serialized_ontology.contains("AgenticDevice"));
     assert!(gen_json.serialized_ontology.contains("SmartGridMeter"));
+
+    if let Ok(mut inv) = owlscribe::ontology::staging::STAGED_INVENTORY.lock() {
+        inv.clear();
+        inv.clear_supporting_schema();
+    }
 }
