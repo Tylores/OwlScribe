@@ -1,5 +1,7 @@
 use crate::mcp::protocol::{McpTool, McpToolCallResult};
-use crate::ontology::mcguinness_builder::{McGuinnessBuilder, McGuinnessOntologyInput, TaxonomyAuditReport};
+use crate::ontology::mcguinness_builder::{
+    McGuinnessBuilder, McGuinnessOntologyInput, PropertyRestrictionDefinition, TaxonomyAuditReport,
+};
 use crate::ontology::serializer::{OntologyFormat, OntologySerializer};
 use crate::ontology::staging::STAGED_INVENTORY;
 use serde::{Deserialize, Serialize};
@@ -28,7 +30,7 @@ pub struct GenerateOwlOntologyResponse {
 pub fn tool_definition() -> McpTool {
     McpTool {
         name: "generate_owl_ontology".to_string(),
-        description: "Phase 4: Executes McGuinness 7-Step structuring logic (Steps 4-7: Classes/Hierarchy, Properties, Facets/Restrictions, Instances), incorporates all section terms staged via propose_ontology_terms, and performs full W3C OWL 2 graph binding against base domain ontologies using horned-owl. Emits serialized ontology in Turtle (default), JSON-LD, OFN, or RDF/XML.".to_string(),
+        description: "Phase 4: Executes McGuinness 7-Step structuring logic (Steps 4-7: Classes/Hierarchy, Properties, Facets/Restrictions, Instances), incorporates all terms and OWL restrictions staged via load_supporting_schemas and propose_ontology_terms, emits rdfs:comment annotations, and performs full W3C OWL 2 graph binding against base domain ontologies using horned-owl. Emits serialized ontology in Turtle, JSON-LD, OFN, RDF/XML, or Mermaid.".to_string(),
         input_schema: json!({
             "type": "object",
             "properties": {
@@ -43,7 +45,7 @@ pub fn tool_definition() -> McpTool {
                 "format": {
                     "type": "string",
                     "enum": ["turtle", "jsonld", "ofn", "rdfxml", "mermaid"],
-                    "description": "Output syntax format. Defaults to 'turtle' (Turtle .ttl). Also supports 'jsonld', 'ofn', 'rdfxml', and 'mermaid'."
+                    "description": "Output syntax format ('turtle', 'jsonld', 'ofn', 'rdfxml', or 'mermaid')."
                 },
                 "classes": {
                     "type": "array",
@@ -99,6 +101,22 @@ pub fn tool_definition() -> McpTool {
                         "required": ["name", "class_name"]
                     }
                 },
+                "restrictions": {
+                    "type": "array",
+                    "description": "Optional OWL 2 property restrictions (min_cardinality=1 emits owl:someValuesFrom; >1 emits qualified cardinality).",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                            "class_name": { "type": "string" },
+                            "property_name": { "type": "string" },
+                            "is_object_property": { "type": "boolean" },
+                            "target": { "type": "string" },
+                            "min_cardinality": { "type": "integer" },
+                            "max_cardinality": { "type": "integer" }
+                        },
+                        "required": ["class_name", "property_name", "is_object_property", "target"]
+                    }
+                },
                 "imports": {
                     "type": "array",
                     "description": "List of base domain ontology IRIs to formally import via owl:imports.",
@@ -106,15 +124,15 @@ pub fn tool_definition() -> McpTool {
                 },
                 "base_ontology_path": {
                     "type": "string",
-                    "description": "Optional file path to a base ontology (.ofn format) to load and merge into the target graph."
+                    "description": "Optional file path to a base ontology (.ofn, .ttl, .rdf, .jsonld) to load and merge into the target graph."
                 },
                 "base_ontology_content": {
                     "type": "string",
-                    "description": "Optional raw OFN content string of a base ontology to merge into the target graph."
+                    "description": "Optional raw content string of a base ontology to merge into the target graph."
                 },
                 "class_mappings": {
                     "type": "array",
-                    "description": "Formal mappings connecting candidate PDF classes to base ontology classes (owl:equivalentClass or rdfs:subClassOf).",
+                    "description": "Formal mappings connecting candidate classes to base ontology classes (owl:equivalentClass or rdfs:subClassOf).",
                     "items": {
                         "type": "object",
                         "properties": {
@@ -141,48 +159,92 @@ pub fn tool_definition() -> McpTool {
 }
 
 pub fn execute(args: GenerateOwlOntologyArgs) -> McpToolCallResult {
+    execute_with_restrictions(args, Vec::new())
+}
+
+pub fn execute_with_restrictions(
+    args: GenerateOwlOntologyArgs,
+    mut restrictions: Vec<PropertyRestrictionDefinition>,
+) -> McpToolCallResult {
     let fmt = args.format.unwrap_or(OntologyFormat::Ofn);
     let mut input = args.input;
 
     if let Ok(staged) = STAGED_INVENTORY.lock() {
         for sc in &staged.classes {
-            if !input.classes.iter().any(|c| c.name.eq_ignore_ascii_case(&sc.name)) {
+            if !input
+                .classes
+                .iter()
+                .any(|c| c.name.eq_ignore_ascii_case(&sc.name))
+            {
                 input.classes.push(sc.clone());
             }
         }
         for sop in &staged.object_properties {
-            if !input.object_properties.iter().any(|p| p.name.eq_ignore_ascii_case(&sop.name)) {
+            if !input
+                .object_properties
+                .iter()
+                .any(|p| p.name.eq_ignore_ascii_case(&sop.name))
+            {
                 input.object_properties.push(sop.clone());
             }
         }
         for sdp in &staged.data_properties {
-            if !input.data_properties.iter().any(|p| p.name.eq_ignore_ascii_case(&sdp.name)) {
+            if !input
+                .data_properties
+                .iter()
+                .any(|p| p.name.eq_ignore_ascii_case(&sdp.name))
+            {
                 input.data_properties.push(sdp.clone());
             }
         }
         for ind in &staged.individuals {
-            if !input.individuals.iter().any(|i| i.name.eq_ignore_ascii_case(&ind.name)) {
+            if !input
+                .individuals
+                .iter()
+                .any(|i| i.name.eq_ignore_ascii_case(&ind.name))
+            {
                 input.individuals.push(ind.clone());
             }
         }
         for cm in &staged.class_mappings {
-            if !input.class_mappings.iter().any(|m| m.term.eq_ignore_ascii_case(&cm.term)) {
+            if !input
+                .class_mappings
+                .iter()
+                .any(|m| m.term.eq_ignore_ascii_case(&cm.term))
+            {
                 input.class_mappings.push(cm.clone());
             }
         }
         for pm in &staged.property_mappings {
-            if !input.property_mappings.iter().any(|m| m.property_name.eq_ignore_ascii_case(&pm.property_name)) {
+            if !input
+                .property_mappings
+                .iter()
+                .any(|m| m.property_name.eq_ignore_ascii_case(&pm.property_name))
+            {
                 input.property_mappings.push(pm.clone());
             }
         }
         for spat in &staged.saref_patterns {
-            if !input.saref_patterns.iter().any(|p| p.eq_ignore_ascii_case(spat)) {
+            if !input
+                .saref_patterns
+                .iter()
+                .any(|p| p.eq_ignore_ascii_case(spat))
+            {
                 input.saref_patterns.push(spat.clone());
+            }
+        }
+        for sres in &staged.restrictions {
+            let exists = restrictions.iter().any(|r| {
+                r.class_name.eq_ignore_ascii_case(&sres.class_name)
+                    && r.property_name.eq_ignore_ascii_case(&sres.property_name)
+            });
+            if !exists {
+                restrictions.push(sres.clone());
             }
         }
     }
 
-    match McGuinnessBuilder::build(input) {
+    match McGuinnessBuilder::build_with_restrictions(input, &restrictions) {
         Ok(built) => match OntologySerializer::serialize(&built.ontology, fmt) {
             Ok(serialized) => {
                 let resp = GenerateOwlOntologyResponse {
@@ -198,10 +260,14 @@ pub fn execute(args: GenerateOwlOntologyArgs) -> McpToolCallResult {
                 };
                 match serde_json::to_string_pretty(&resp) {
                     Ok(json_str) => McpToolCallResult::text(json_str),
-                    Err(e) => McpToolCallResult::error(format!("Failed to serialize response: {}", e)),
+                    Err(e) => {
+                        McpToolCallResult::error(format!("Failed to serialize response: {}", e))
+                    }
                 }
             }
-            Err(e) => McpToolCallResult::error(format!("Ontology serialization failed: {:#}", e)),
+            Err(e) => {
+                McpToolCallResult::error(format!("Ontology serialization failed: {:#}", e))
+            }
         },
         Err(e) => McpToolCallResult::error(format!("Ontology construction failed: {:#}", e)),
     }
