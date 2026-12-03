@@ -2,7 +2,7 @@
 
 **OwlScribe** is a high-performance Model Context Protocol (MCP) server written in Rust. It translates technical specification PDFs (ISO, IEEE, W3C, NIST, IETF RFCs) into standardized **OWL 2 ontologies** using native Rust AST primitives (`horned-owl`) and the **Noy & McGuinness 7-Step Ontology Development Methodology**.
 
-Featuring an **Agentic 4-Phase Discovery Workflow**: section-by-section table of contents mapping, targeted section reading, intermediate term staging, and final W3C graph binding (`owl:imports`, `owl:equivalentClass`, `rdfs:subClassOf`).
+Featuring an **Agentic Discovery Workflow** supporting both **Standalone Supporting Schemas** (`.xsd`, IEC 61850 `.nsd`, JSON Schema / OpenAPI, and SunSpec / Structured Model `.json`) and **Hybrid Schema + PDF Enrichment**: supporting schema ingestion & module filtering, section-by-section table of contents mapping, targeted section reading with pre-parse entity scanning, intermediate term staging, and final W3C graph binding (`owl:imports`, `owl:equivalentClass`, `rdfs:subClassOf`, `owl:Restriction`, `rdfs:comment`).
 
 ---
 
@@ -12,6 +12,7 @@ Featuring an **Agentic 4-Phase Discovery Workflow**: section-by-section table of
 3. [The McGuinness 7-Step Agentic Workflow](#-the-mcguinness-7-step-agentic-workflow)
 4. [Hybrid Domain Ontology Integration](#-hybrid-domain-ontology-integration)
 5. [MCP Tools Reference](#-mcp-tools-reference)
+   - [`load_supporting_schemas`](#0-load_supporting_schemas)
    - [`get_pdf_sections` / `get_pdf_toc`](#1-get_pdf_sections--get_pdf_toc)
    - [`read_pdf_section`](#2-read_pdf_section)
    - [`propose_ontology_terms`](#3-propose_ontology_terms)
@@ -81,17 +82,20 @@ OwlScribe is architected as an asynchronous, zero-cost-abstraction Rust service 
 
 ## 🛠️ MCP Tools Reference
 
+### 0. `load_supporting_schemas`
+Loads supporting standard schemas (`.xsd`, IEC 61850 `.nsd` XML with cross-file `<Doc id="...">` resolution, JSON Schema / OpenAPI, and SunSpec / Structured Model `.json`) into session memory. Supports selective module/namespace/root-type filtering for large schemas, standalone schema-to-OWL staging (`mode: "stage_skeleton"`), and pre-parse PDF guidance (`mode: "guide_only"`).
+
 ### 1. `get_pdf_sections` / `get_pdf_toc`
-Returns section titles, section IDs (`sec_1`, `sec_2`), page ranges, and preview snippets from specification PDFs.
+Returns section titles, section IDs (`sec_1`, `sec_2`), page ranges, preview snippets, and `schema_concept_hits` scores from specification PDFs.
 
 ### 2. `read_pdf_section`
-Retrieves targeted section text and section candidate terms by `section_id`, `section_title`, or page ranges (`page_start`/`page_end`).
+Retrieves targeted section text and section candidate terms by `section_id`, `section_title`, or page ranges (`page_start`/`page_end`), automatically scanning prose and tables for known supporting schema identifiers and pre-classifying OWL entity kinds, hierarchies, and domains/ranges.
 
 ### 3. `propose_ontology_terms`
-Agent-facing tool to stage, classify (`owl:Class`, `owl:ObjectProperty`, `owl:DatatypeProperty`), and validate candidate terms and base ontology mappings section-by-section.
+Agent-facing tool to stage, classify (`owl:Class`, `owl:ObjectProperty`, `owl:DatatypeProperty`), selectively stage schema modules (`stage_schema_filter`), and reconcile candidate terms so schema structure is preserved while PDF normative prose enriches `rdfs:comment`.
 
 ### 4. `generate_owl_ontology`
-Incorporates all section terms staged via `propose_ontology_terms`, imports base graphs, and generates the final W3C OWL 2 ontology.
+Incorporates all staged terms and OWL 2 property restrictions (`owl:someValuesFrom` and qualified cardinalities), emits `rdfs:comment` annotations, imports base graphs, and generates the final W3C OWL 2 ontology (Turtle, JSON-LD, OFN, RDF/XML, or Mermaid).
 
 ---
 
