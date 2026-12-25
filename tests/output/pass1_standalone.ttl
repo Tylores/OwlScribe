@@ -6,39 +6,102 @@
 
 <https://saref.etsi.org/saref4grid/> a owl:Ontology .
 
-<https://saref.etsi.org/saref4grid/meanwhile> a owl:Class .
-<https://saref.etsi.org/saref4grid/Property> a owl:Class .
+<https://saref.etsi.org/saref4grid/holds> a owl:Class .
+<https://saref.etsi.org/saref4grid/that> a owl:Class .
+<https://saref.etsi.org/saref4grid/A_set_operation_needs_two_inputs> a owl:Class .
+<https://saref.etsi.org/saref4grid/rights> a owl:Class .
+<https://saref.etsi.org/saref4grid/name> a owl:Class .
+<https://saref.etsi.org/saref4grid/expected> a owl:Class .
+<https://saref.etsi.org/saref4grid/Rights> a owl:Class .
+<https://saref.etsi.org/saref4grid/models> a owl:Class .
+<https://saref.etsi.org/saref4grid/they> a owl:Class .
+<https://saref.etsi.org/saref4grid/A_meter_firmware_may_be_described_by_its> a owl:Class .
+<https://saref.etsi.org/saref4grid/The_s4grid> a owl:Class .
+<https://saref.etsi.org/saref4grid/RDF__Resource_Description_Framework__RDF> a owl:Class .
+<https://saref.etsi.org/saref4grid/A_meter_clock_may_be_described_by_its> a owl:Class .
+<https://saref.etsi.org/saref4grid/model> a owl:Class .
+<https://saref.etsi.org/saref4grid/ETSI___650_Route_des_Lucioles__F> a owl:Class .
+<https://saref.etsi.org/saref4grid/defines> a owl:Class .
 <https://saref.etsi.org/saref4grid/indicates> a owl:Class .
+<https://saref.etsi.org/saref4grid/whose> a owl:Class .
+<https://saref.etsi.org/saref4grid/value> a owl:Class .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> a owl:Class .
+<https://saref.etsi.org/saref4grid/Definition> a owl:Class .
+<https://saref.etsi.org/saref4grid/specifies> a owl:Class .
+<https://saref.etsi.org/saref4grid/IEC_62056_6_2> a owl:Class .
+<https://saref.etsi.org/saref4grid/Property> a owl:Class .
+<https://saref.etsi.org/saref4grid/meanwhile> a owl:Class .
+<https://saref.etsi.org/saref4grid/conforms> a owl:Class .
 <https://saref.etsi.org/saref4grid/An_action_operation_needs_two_inputs> a owl:Class .
 <https://saref.etsi.org/saref4grid/provides> a owl:Class .
 <https://saref.etsi.org/saref4grid/which> a owl:Class .
-<https://saref.etsi.org/saref4grid/Definition> a owl:Class .
 <https://saref.etsi.org/saref4grid/OLTC__On> a owl:Class .
-<https://saref.etsi.org/saref4grid/whose> a owl:Class .
-<https://saref.etsi.org/saref4grid/rights> a owl:Class .
-<https://saref.etsi.org/saref4grid/The_s4grid> a owl:Class .
-<https://saref.etsi.org/saref4grid/holds> a owl:Class .
-<https://saref.etsi.org/saref4grid/IEC_62056_6_2> a owl:Class .
-<https://saref.etsi.org/saref4grid/A_set_operation_needs_two_inputs> a owl:Class .
-<https://saref.etsi.org/saref4grid/value> a owl:Class .
-<https://saref.etsi.org/saref4grid/Prefix__Namespace__s4grid__https> a owl:Class .
-<https://saref.etsi.org/saref4grid/name> a owl:Class .
 <https://saref.etsi.org/saref4grid/related> a owl:Class .
-<https://saref.etsi.org/saref4grid/expected> a owl:Class .
-<https://saref.etsi.org/saref4grid/AgenticDevice> a owl:Class .
-<https://saref.etsi.org/saref4grid/SmartGridMeter> a owl:Class .
-<https://saref.etsi.org/saref4grid/A_meter_clock_may_be_described_by_its> a owl:Class .
-<https://saref.etsi.org/saref4grid/models> a owl:Class .
-<https://saref.etsi.org/saref4grid/they> a owl:Class .
-<https://saref.etsi.org/saref4grid/conforms> a owl:Class .
-<https://saref.etsi.org/saref4grid/that> a owl:Class .
-<https://saref.etsi.org/saref4grid/defines> a owl:Class .
-<https://saref.etsi.org/saref4grid/model> a owl:Class .
-<https://saref.etsi.org/saref4grid/ETSI___650_Route_des_Lucioles__F> a owl:Class .
-<https://saref.etsi.org/saref4grid/RDF__Resource_Description_Framework__RDF> a owl:Class .
-<https://saref.etsi.org/saref4grid/Rights> a owl:Class .
-<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> a owl:Class .
-<https://saref.etsi.org/saref4grid/specifies> a owl:Class .
-<https://saref.etsi.org/saref4grid/A_meter_firmware_may_be_described_by_its> a owl:Class .
+<https://saref.etsi.org/saref4grid/Prefix__Namespace__s4grid__https> a owl:Class .
 
-<https://saref.etsi.org/saref4grid/SmartGridMeter> rdfs:subClassOf <https://saref.etsi.org/saref4grid/AgenticDevice> .
+<https://saref.etsi.org/saref4grid/OLTC__On> rdfs:comment "Load Tap Changer" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasObis  It identifies the instance (COSEM object) of a class." .
+<https://saref.etsi.org/saref4grid/An_action_operation_needs_two_inputs> rdfs:comment "the element that is going to be affected by an action and the parameters necessary" .
+<https://saref.etsi.org/saref4grid/The_s4grid> rdfs:comment "ComplexActionOperationInput class indicates that the parameter needed by the action to operate is complex" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasActionValue exactly 1  It specifies the input of a method from the instance (COSEM object) of a class. The" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasOutputDataType" .
+<https://saref.etsi.org/saref4grid/value> rdfs:comment "Domain concept value specified in extension document." .
+<https://saref.etsi.org/saref4grid/models> rdfs:comment "Domain concept models specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasControlMode exactly 1  Configures the behaviour of the disconnect control object for all triggers," .
+<https://saref.etsi.org/saref4grid/defines> rdfs:comment "Domain concept defines specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasProfileGeneric  The class that provides a generalized concept allowing to store, sort and access data" .
+<https://saref.etsi.org/saref4grid/meanwhile> rdfs:comment "Domain concept meanwhile specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasFirmwareVersion exactly 1  Textual description of the firmware version running on the device." .
+<https://saref.etsi.org/saref4grid/provides> rdfs:comment "Domain concept provides specified in extension document." .
+<https://saref.etsi.org/saref4grid/whose> rdfs:comment "Domain concept whose specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasPresetTime exactly 1  It pre-sets the clock time to a new value." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasMACAddress exactly 1  Holds the MAC address." .
+<https://saref.etsi.org/saref4grid/A_meter_firmware_may_be_described_by_its> rdfs:comment "version (s4grid:hasFirmwareVersion), unique vendor identifier" .
+<https://saref.etsi.org/saref4grid/Definition> rdfs:comment "Domain concept Definition specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property> rdfs:comment "related services in get operations usually refer to the entire property. However, in the case of certain" .
+<https://saref.etsi.org/saref4grid/rights> rdfs:comment "Domain concept rights specified in extension document." .
+<https://saref.etsi.org/saref4grid/that> rdfs:comment "Domain concept that specified in extension document." .
+<https://saref.etsi.org/saref4grid/indicates> rdfs:comment "Domain concept indicates specified in extension document." .
+<https://saref.etsi.org/saref4grid/expected> rdfs:comment "Domain concept expected specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "obtainInputForProperty exactly 1  It identifies the attribute of an instance (COSEM object) of a class from which" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "relatedClock  The clock that is captured by a profile generic." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "obtainInputFromObis exactly 1  It identifies the instance (COSEM object) of a class from which the data is going" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasInputObjectType exactly 1  It identifies the type of the attribute of an instance (COSEM object) of a class" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasNetworkInterface  This class holds the MAC address of the physical device (or, more generally, of a device" .
+<https://saref.etsi.org/saref4grid/related> rdfs:comment "Domain concept related specified in extension document." .
+<https://saref.etsi.org/saref4grid/A_meter_clock_may_be_described_by_its> rdfs:comment "time (s4grid:hasTime), time zone where the meter is located" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "obtainFromValue  It restricts the range of entries to be retrieved from a profile generic defining the oldest or" .
+<https://saref.etsi.org/saref4grid/holds> rdfs:comment "Domain concept holds specified in extension document." .
+<https://saref.etsi.org/saref4grid/model> rdfs:comment "Domain concept model specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasActiveSeasonProfile  Contains a list of active season profiles. These season profiles form an" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasPropertyValue  The value (which may have a unit of measurement) that is related to a property which is" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasClockBase exactly 1  Defines where the basic timing information comes from:" .
+<https://saref.etsi.org/saref4grid/ETSI___650_Route_des_Lucioles__F> rdfs:comment "06921 Sophia Antipolis Cedex - FRANCE" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasFirmware  Holds identification information related to administration and maintenance of meters. They are not" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "obtainInputForProperty exactly 1  It identifies the attribute of an instance (COSEM object) of a class from" .
+<https://saref.etsi.org/saref4grid/Rights> rdfs:comment "Domain concept Rights specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasSingleScheduledAction  The execution of periodic actions within a meter; such actions are not necessarily" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "obtainFromEntry  It defines the first entry to be retrieved from a profile generic." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "storesScript  Specifies the different scripts which are stored in a script table." .
+<https://saref.etsi.org/saref4grid/specifies> rdfs:comment "Domain concept specifies specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasSelectiveAccess  The selective access of a profile generic get service. The get operations property-related" .
+<https://saref.etsi.org/saref4grid/name> rdfs:comment "Domain concept name specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasScriptTable  The triggering of a series of actions by executing scripts." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasClock  This class models the device clock, managing all information related to date and time including" .
+<https://saref.etsi.org/saref4grid/IEC_62056_6_2> rdfs:comment "2017 [i.4]." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasActivityCalendar  Allows handling various tariff structures in the meter. This class provides a list of" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasDaySchedule  Scheduled actions to be executed at a given time for a day profile." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasOutputObjectType exactly 1  It identifies the type of the attribute of an instance (COSEM object) of a class" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasDayId exactly 1  It defines the unique identifier of a day." .
+<https://saref.etsi.org/saref4grid/they> rdfs:comment "Domain concept they specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasProperty  A relationship between a property value and the property it relates to." .
+<https://saref.etsi.org/saref4grid/which> rdfs:comment "Domain concept which specified in extension document." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasObis  It identifies the instance (COSEM object) of a class. The value of this property conforms to OBIS." .
+<https://saref.etsi.org/saref4grid/A_set_operation_needs_two_inputs> rdfs:comment "the element that is going to be modified and the new data that is going to replace the" .
+<https://saref.etsi.org/saref4grid/Prefix__Namespace__s4grid__https> rdfs:comment "//saref.etsi.org/saref4grid/" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "executesScript exactly 1  Defines the script to be executed." .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasDayProfile  List of scheduled actions which are defined by a script to be executed and" .
+<https://saref.etsi.org/saref4grid/Property__Definition__s4grid> rdfs:comment "hasSpecialDayDate exactly 1  Dates at which a normal day is considered a special date (i.e. Christmas)." .
+<https://saref.etsi.org/saref4grid/The_s4grid> rdfs:comment "SetOperationObisInput class indicates that the whole instance is going to be modified. In this case the type" .
+<https://saref.etsi.org/saref4grid/RDF__Resource_Description_Framework__RDF> rdfs:comment "S  Resource Description Framework Schema" .
+<https://saref.etsi.org/saref4grid/conforms> rdfs:comment "Domain concept conforms specified in extension document." .

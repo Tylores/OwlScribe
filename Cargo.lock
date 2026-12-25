@@ -563,6 +563,7 @@ dependencies = [
  "horned-owl",
  "lopdf",
  "pdf-extract",
+ "quick-xml 0.37.5",
  "regex",
  "serde",
  "serde_json",
